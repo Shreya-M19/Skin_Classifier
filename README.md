@@ -1,72 +1,40 @@
-## 🧬 Skin Cancer Detection, Interpretation, and Analysis System
+# 🔬 Skin Cancer Detection, GradCAM++ Interpretation & Ensemble Analysis
 
-This project presents an **end-to-end interactive skin cancer classification system** designed to support **research, academic demonstrations, and clinical AI interpretability studies**. The system integrates **deep learning–based image classification**, **model explainability**, and **performance analysis** within a unified web interface.
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=Shreya-M19/Skin_Classifier&branch=main&mainModule=app.py)
 
-The application supports **multiple deep learning frameworks** and datasets, enabling seamless comparison between:
-
-* A **Keras (.h5) model** trained on the **HAM10000 dataset (7 classes)**
-* A **PyTorch (.pth) model** trained on a **custom dermoscopic dataset (8 classes)** using an **EfficientNet-B2 encoder with a classification head**
+An end-to-end interactive **dermoscopic skin lesion classification and clinical AI explainability platform** built with **PyTorch (EfficientNet-B2)**, **GradCAM++**, **Plotly**, and **Streamlit**.
 
 ---
 
-### 🔍 Key Features
+## ✨ Key Features
 
-**1. Multi-Model Selection Interface**
-Users can dynamically select between different trained models via a sidebar, with automatic handling of:
-
-* Framework differences (TensorFlow vs PyTorch)
-* Varying class counts
-* Dataset-specific label mappings
-
-**2. Image-Based Skin Lesion Classification**
-The system accepts dermoscopic images and performs real-time inference, displaying:
-
-* Predicted skin lesion class
-* Confidence score
-* Full class-wise probability distribution
-
-**3. Model Interpretability (Grad-CAM Ready)**
-The PyTorch model architecture is reconstructed to enable **gradient-based visual explanations**, allowing:
-
-* Localization of discriminative lesion regions
-* Visual insight into model decision-making
-* Transparent AI behavior for medical imaging tasks
-
-**4. Quantitative Performance Analysis**
-The application is designed to support:
-
-* Accuracy reporting
-* Confusion matrix visualization
-* Comparative evaluation across models
-
-**5. Robust Deployment-Oriented Design**
-The system addresses real-world challenges such as:
-
-* Loading raw PyTorch `state_dict` files
-* Reconstructing model architecture programmatically
-* Safe inference routing based on model framework
-* Error handling for incompatible inputs
+- **Instant Live Demo with 1,416 Dermoscopic Test Images**: Automatically loads real dermoscopic samples across all **8 lesion classes** (`AKIEC`, `BCC`, `BKL`, `DF`, `MEL`, `NV`, `SCC`, `VASC`) or accepts custom uploaded JPG/PNG images.
+- **3 Trained EfficientNet-B2 Checkpoints**:
+  - `Combo Balanced`
+  - `Golden Combo`
+  - `Smart Combo v2`
+- **GradCAM++ Visual Explainability**: Leak-free PyTorch forward/backward activation hooks localize discriminative pigment networks, borders, and vascular structures driving model predictions.
+- **Side-by-Side 3-Checkpoint Ensemble Comparison**: Compare individual model predictions, GradCAM++ saliency overlays, and 3-model ensemble consensus probability on any lesion.
 
 ---
 
-### 🧠 Technical Highlights
+## 🚀 Run Locally
 
-* **EfficientNet-B2 encoder** with SMP-based classification head (PyTorch)
-* Framework-agnostic inference pipeline
-* Modular architecture for easy extension to additional diseases or models
-* Streamlit-based UI for rapid experimentation and demonstrations
-
----
-
-### 🎯 Use Cases
-
-* Academic research and IEEE conference demos
-* Medical AI explainability studies
-* Comparative evaluation of deep learning models
-* Educational demonstrations in biomedical AI
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
 
 ---
 
-### ⚠️ Disclaimer
+## ☁️ Deploy on Streamlit Community Cloud
 
-This system is intended **strictly for research and educational purposes** and **must not be used for clinical diagnosis or treatment decisions**.
+1. Open [share.streamlit.io](https://share.streamlit.io) and select `Shreya-M19/Skin_Classifier` (ensure Git LFS weights are pulled, or click the badge above)
+2. Set **Main file path** to `app.py`
+3. Click **Deploy**
+
+---
+
+## ⚠️ Disclaimer
+
+Intended strictly for **academic research and educational demonstrations**—not for clinical diagnosis or patient treatment decisions.

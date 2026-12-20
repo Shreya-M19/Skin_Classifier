@@ -53,8 +53,17 @@ class GradCAMPlusPlus:
         def backward_hook(module, grad_input, grad_output):
             self.gradients = grad_output[0].detach()
 
-        self.target_layer.register_forward_hook(forward_hook)
-        self.target_layer.register_full_backward_hook(backward_hook)
+        self._fwd_handle = self.target_layer.register_forward_hook(forward_hook)
+        self._bwd_handle = self.target_layer.register_full_backward_hook(backward_hook)
+
+    def remove_hooks(self):
+        """Remove registered forward/backward hooks to prevent memory leaks on cached models."""
+        if getattr(self, "_fwd_handle", None) is not None:
+            self._fwd_handle.remove()
+            self._fwd_handle = None
+        if getattr(self, "_bwd_handle", None) is not None:
+            self._bwd_handle.remove()
+            self._bwd_handle = None
 
     def generate(self, input_tensor, target_class=None):
         """
@@ -183,11 +192,11 @@ def generate_gradcam(model, input_tensor, original_image, target_class=None):
             - heatmap_image: PIL Image of the colored heatmap
             - overlay_image: PIL Image with heatmap overlaid on original
     """
-    # Create GradCAM++ instance
     gradcam = GradCAMPlusPlus(model)
-
-    # Generate heatmap
-    heatmap = gradcam.generate(input_tensor, target_class)
+    try:
+        heatmap = gradcam.generate(input_tensor, target_class)
+    finally:
+        gradcam.remove_hooks()
 
     # Create colored heatmap image
     heatmap_colored = apply_colormap(heatmap)
