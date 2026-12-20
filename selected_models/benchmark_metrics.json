@@ -1,0 +1,578 @@
+{
+  "dataset": "ISIC 8-Class Dermoscopic Held-Out Test Split",
+  "total_images": 1416,
+  "classes": [
+    "AKIEC",
+    "BCC",
+    "BKL",
+    "DF",
+    "MEL",
+    "NV",
+    "SCC",
+    "VASC"
+  ],
+  "class_counts": {
+    "AKIEC": 20,
+    "BCC": 55,
+    "BKL": 130,
+    "DF": 22,
+    "MEL": 109,
+    "NV": 1042,
+    "SCC": 12,
+    "VASC": 26
+  },
+  "models": {
+    "EfficientNet-B2 (Combo Balanced)": {
+      "accuracy": 0.9258,
+      "balanced_accuracy": 0.928,
+      "macro_f1": 0.8772,
+      "weighted_f1": 0.93,
+      "confusion_matrix": [
+        [
+          19,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          52,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          122,
+          0,
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          22,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          5,
+          0,
+          100,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          50,
+          0,
+          23,
+          961,
+          2,
+          5
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          26
+        ]
+      ],
+      "per_class": {
+        "AKIEC": {
+          "precision": 0.9048,
+          "recall": 0.95,
+          "f1": 0.9268,
+          "support": 20
+        },
+        "BCC": {
+          "precision": 0.9286,
+          "recall": 0.9455,
+          "f1": 0.9369,
+          "support": 55
+        },
+        "BKL": {
+          "precision": 0.6778,
+          "recall": 0.9385,
+          "f1": 0.7871,
+          "support": 130
+        },
+        "DF": {
+          "precision": 0.9565,
+          "recall": 1.0,
+          "f1": 0.9778,
+          "support": 22
+        },
+        "MEL": {
+          "precision": 0.8,
+          "recall": 0.9174,
+          "f1": 0.8547,
+          "support": 109
+        },
+        "NV": {
+          "precision": 0.999,
+          "recall": 0.9223,
+          "f1": 0.9591,
+          "support": 1042
+        },
+        "SCC": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "support": 12
+        },
+        "VASC": {
+          "precision": 0.7027,
+          "recall": 1.0,
+          "f1": 0.8254,
+          "support": 26
+        }
+      }
+    },
+    "EfficientNet-B2 (Golden Combo)": {
+      "accuracy": 0.8708,
+      "balanced_accuracy": 0.8326,
+      "macro_f1": 0.7278,
+      "weighted_f1": 0.8802,
+      "confusion_matrix": [
+        [
+          15,
+          0,
+          3,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          3,
+          31,
+          4,
+          5,
+          10,
+          1,
+          0,
+          1
+        ],
+        [
+          3,
+          1,
+          99,
+          4,
+          11,
+          8,
+          1,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          22,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          1,
+          93,
+          10,
+          0,
+          0
+        ],
+        [
+          1,
+          4,
+          17,
+          32,
+          34,
+          937,
+          1,
+          16
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          26
+        ]
+      ],
+      "per_class": {
+        "AKIEC": {
+          "precision": 0.6818,
+          "recall": 0.75,
+          "f1": 0.7143,
+          "support": 20
+        },
+        "BCC": {
+          "precision": 0.8611,
+          "recall": 0.5636,
+          "f1": 0.6813,
+          "support": 55
+        },
+        "BKL": {
+          "precision": 0.7674,
+          "recall": 0.7615,
+          "f1": 0.7645,
+          "support": 130
+        },
+        "DF": {
+          "precision": 0.3438,
+          "recall": 1.0,
+          "f1": 0.5116,
+          "support": 22
+        },
+        "MEL": {
+          "precision": 0.6242,
+          "recall": 0.8532,
+          "f1": 0.7209,
+          "support": 109
+        },
+        "NV": {
+          "precision": 0.9801,
+          "recall": 0.8992,
+          "f1": 0.9379,
+          "support": 1042
+        },
+        "SCC": {
+          "precision": 0.7143,
+          "recall": 0.8333,
+          "f1": 0.7692,
+          "support": 12
+        },
+        "VASC": {
+          "precision": 0.5652,
+          "recall": 1.0,
+          "f1": 0.7222,
+          "support": 26
+        }
+      }
+    },
+    "EfficientNet-B2 (Smart Combo v2)": {
+      "accuracy": 0.9456,
+      "balanced_accuracy": 0.9115,
+      "macro_f1": 0.8632,
+      "weighted_f1": 0.9484,
+      "confusion_matrix": [
+        [
+          17,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          1,
+          51,
+          0,
+          2,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          117,
+          0,
+          2,
+          8,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          19,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          1,
+          2,
+          95,
+          7,
+          0,
+          2
+        ],
+        [
+          0,
+          3,
+          6,
+          19,
+          9,
+          1003,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          11,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          26
+        ]
+      ],
+      "per_class": {
+        "AKIEC": {
+          "precision": 0.8947,
+          "recall": 0.85,
+          "f1": 0.8718,
+          "support": 20
+        },
+        "BCC": {
+          "precision": 0.8793,
+          "recall": 0.9273,
+          "f1": 0.9027,
+          "support": 55
+        },
+        "BKL": {
+          "precision": 0.9286,
+          "recall": 0.9,
+          "f1": 0.9141,
+          "support": 130
+        },
+        "DF": {
+          "precision": 0.4524,
+          "recall": 0.8636,
+          "f1": 0.5938,
+          "support": 22
+        },
+        "MEL": {
+          "precision": 0.8796,
+          "recall": 0.8716,
+          "f1": 0.8756,
+          "support": 109
+        },
+        "NV": {
+          "precision": 0.9843,
+          "recall": 0.9626,
+          "f1": 0.9733,
+          "support": 1042
+        },
+        "SCC": {
+          "precision": 0.7857,
+          "recall": 0.9167,
+          "f1": 0.8462,
+          "support": 12
+        },
+        "VASC": {
+          "precision": 0.8667,
+          "recall": 1.0,
+          "f1": 0.9286,
+          "support": 26
+        }
+      }
+    },
+    "3-Model Ensemble Consensus": {
+      "accuracy": 0.9838,
+      "balanced_accuracy": 0.964,
+      "macro_f1": 0.9549,
+      "weighted_f1": 0.9839,
+      "confusion_matrix": [
+        [
+          19,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          54,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          126,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          22,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          108,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          7,
+          2,
+          4,
+          1028,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          26
+        ]
+      ],
+      "per_class": {
+        "AKIEC": {
+          "precision": 0.8636,
+          "recall": 0.95,
+          "f1": 0.9048,
+          "support": 20
+        },
+        "BCC": {
+          "precision": 0.9643,
+          "recall": 0.9818,
+          "f1": 0.973,
+          "support": 55
+        },
+        "BKL": {
+          "precision": 0.9403,
+          "recall": 0.9692,
+          "f1": 0.9545,
+          "support": 130
+        },
+        "DF": {
+          "precision": 0.88,
+          "recall": 1.0,
+          "f1": 0.9362,
+          "support": 22
+        },
+        "MEL": {
+          "precision": 0.9474,
+          "recall": 0.9908,
+          "f1": 0.9686,
+          "support": 109
+        },
+        "NV": {
+          "precision": 0.999,
+          "recall": 0.9866,
+          "f1": 0.9928,
+          "support": 1042
+        },
+        "SCC": {
+          "precision": 1.0,
+          "recall": 0.8333,
+          "f1": 0.9091,
+          "support": 12
+        },
+        "VASC": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 26
+        }
+      }
+    }
+  }
+}

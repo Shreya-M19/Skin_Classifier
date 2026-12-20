@@ -1,21 +1,12 @@
-import os
 import json
+import os
+import torch
 
-# Base directory for models
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELS_DIR = os.path.join(BASE_DIR, "selected_models")
 CLASSES_PATH = os.path.join(MODELS_DIR, "classes.json")
+BENCHMARK_PATH = os.path.join(MODELS_DIR, "benchmark_metrics.json")
 
-
-def load_classes():
-    """Load class names from classes.json"""
-    with open(CLASSES_PATH, "r") as f:
-        classes = json.load(f)
-    # Return uppercase for display consistency
-    return [c.upper() for c in classes]
-
-
-# Class descriptions for skin conditions
 CLASS_DESCRIPTIONS = {
     "AKIEC": "Actinic Keratoses / Intraepithelial Carcinoma - Precancerous lesion",
     "BCC": "Basal Cell Carcinoma - Common skin cancer",
@@ -24,47 +15,58 @@ CLASS_DESCRIPTIONS = {
     "MEL": "Melanoma - Serious skin cancer",
     "NV": "Melanocytic Nevus - Common mole (benign)",
     "SCC": "Squamous Cell Carcinoma - Skin cancer",
-    "VASC": "Vascular Lesion - Blood vessel abnormality"
+    "VASC": "Vascular Lesion - Blood vessel abnormality",
 }
 
 
-def get_available_models():
-    """
-    Get dictionary of available models with their configurations.
+def select_compute_device() -> str:
+    """Select optimal accelerator: CUDA GPU -> Apple Silicon MPS -> CPU."""
+    if torch.cuda.is_available():
+        return "cuda"
+    if hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
+        return "mps"
+    return "cpu"
 
-    Returns:
-        dict: Model name -> config dict with keys:
-            - framework: 'torch' or 'keras'
-            - path: Path to model file
-            - classes: List of class names
-            - supports_gradcam: Whether GradCAM is supported
-    """
+
+def load_classes() -> list[str]:
+    """Load uppercase class codes from selected_models/classes.json."""
+    with open(CLASSES_PATH, "r", encoding="utf-8") as fh:
+        classes = json.load(fh)
+    return [c.upper() for c in classes]
+
+
+def load_benchmark_metrics() -> dict:
+    """Load audited 1,416-image ISIC held-out test set evaluation metrics."""
+    if os.path.exists(BENCHMARK_PATH):
+        with open(BENCHMARK_PATH, "r", encoding="utf-8") as fh:
+            return json.load(fh)
+    return {}
+
+
+def get_available_models() -> dict:
+    """Return registry of trained PyTorch EfficientNet-B2 checkpoints."""
     classes = load_classes()
-
     return {
         "EfficientNet-B2 (Combo Balanced)": {
             "framework": "torch",
-            "path": os.path.join(MODELS_DIR, "best_model_confeetune_combo_balanced.pth"),
+            "path": os.path.join(MODELS_DIR, "best_model_combo_balanced.pth"),
             "classes": classes,
-            "supports_gradcam": True
+            "supports_gradcam": True,
         },
-
         "EfficientNet-B2 (Golden Combo)": {
             "framework": "torch",
             "path": os.path.join(MODELS_DIR, "best_model_golden_combo.pth"),
             "classes": classes,
-            "supports_gradcam": True
+            "supports_gradcam": True,
         },
-
         "EfficientNet-B2 (Smart Combo v2)": {
             "framework": "torch",
             "path": os.path.join(MODELS_DIR, "best_model_smart_combo_v2.pth"),
             "classes": classes,
-            "supports_gradcam": True
-        }
+            "supports_gradcam": True,
+        },
     }
 
 
-def get_class_description(class_name):
-    """Get description for a class name."""
+def get_class_description(class_name: str) -> str:
     return CLASS_DESCRIPTIONS.get(class_name.upper(), "Unknown condition")
