@@ -13,7 +13,7 @@ from utils.torch_model import load_torch_model
 from utils.gradcam_torch import generate_gradcam
 
 st.set_page_config(
-    page_title="Skin Cancer Detection & GradCAM++ Analysis",
+    page_title="Classif_AI_lesion — Dermoscopic AI & GradCAM++",
     page_icon="🔬",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -44,7 +44,7 @@ st.markdown("""
 
 MODELS = get_available_models()
 
-st.sidebar.title("🧠 Model Selection")
+st.sidebar.title("🔬 Classif_AI_lesion")
 model_name = st.sidebar.selectbox("Primary Model", list(MODELS.keys()))
 model_info = MODELS[model_name]
 CLASS_NAMES = model_info["classes"]
@@ -102,8 +102,8 @@ enable_gradcam = st.sidebar.checkbox("Enable GradCAM++ Saliency", value=True)
 # Hero Banner
 st.markdown("""
 <div class="hero-skin">
-    <h1>🔬 Skin Lesion Classification & GradCAM++ Interpretability</h1>
-    <p>Multi-checkpoint EfficientNet-B2 dermoscopic lesion analysis across 8 clinical categories with gradient-weighted visual explanations.</p>
+    <h1>🔬 Classif_AI_lesion — Dermoscopic AI & GradCAM++</h1>
+    <p>Multi-checkpoint EfficientNet-B2 dermoscopic lesion classification across 8 clinical categories with gradient-weighted visual explanations.</p>
 </div>
 """, unsafe_allow_html=True)
 
